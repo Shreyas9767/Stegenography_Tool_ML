@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stegano-Secure</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🛡️</div>
+                <h1>Stegano-Secure</h1>
+            </div>
+            <div class="status" id="status">
+                <span class="status-dot offline"></span>
+                <span class="status-text">Offline</span>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="encode">🔒 Encode</button>
+            <button class="tab-btn" data-tab="decode">🔓 Decode</button>
+            <button class="tab-btn" data-tab="detect">🔍 Detect</button>
+        </div>
+
+        <div class="content">
+            <!-- Encode Tab -->
+            <div class="tab-content active" id="encode">
+                <div class="section">
+                    <label class="label">Secret Message</label>
+                    <textarea id="message" placeholder="Enter your secret message..." rows="4"></textarea>
+                    <div class="char-count">
+                        <span id="messageCount">0</span>/5000 characters
+                    </div>
+                </div>
+
+                <div class="section">
+                    <label class="label">🔑 Encryption Password</label>
+                    <input type="password" id="password" placeholder="Optional password...">
+                </div>
+
+                <div class="section">
+                    <label class="label">Cover Image</label>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📁</div>
+                        <p>Click to select or drag image here</p>
+                        <small>Supports: PNG, JPG, BMP, WEBP, GIF</small>
+                    </div>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                </div>
+
+                <button class="btn btn-primary" id="encodeBtn" disabled>
+                    <span class="btn-icon">🔒</span>
+                    Encode & Encrypt
+                </button>
+            </div>
+
+            <!-- Decode Tab -->
+            <div class="tab-content" id="decode">
+                <div class="section">
+                    <label class="label">🔑 Decryption Password</label>
+                    <input type="password" id="decodePassword" placeholder="Enter password...">
+                </div>
+
+                <div class="section">
+                    <label class="label">Stego Image</label>
+                    <div class="upload-area" id="decodeUploadArea">
+                        <div class="upload-icon">📁</div>
+                        <p>Click to select steganographic image</p>
+                        <small>Image containing hidden message</small>
+                    </div>
+                    <input type="file" id="decodeImageInput" accept="image/*" hidden>
+                </div>
+
+                <button class="btn btn-secondary" id="decodeBtn" disabled>
+                    <span class="btn-icon">🔓</span>
+                    Decode & Decrypt
+                </button>
+
+                <div class="result-section" id="decodeResult" style="display: none;">
+                    <label class="label">Decoded Message</label>
+                    <textarea id="decodedMessage" readonly rows="4"></textarea>
+                    <button class="btn btn-outline btn-small" id="copyBtn">
+                        📋 Copy Message
+                    </button>
+                </div>
+            </div>
+
+            <!-- Detect Tab -->
+            <div class="tab-content" id="detect">
+                <div class="section">
+                    <h3>🔍 ML Steganography Detection</h3>
+                    <p class="description">Analyze images for hidden content using machine learning</p>
+                </div>
+
+                <div class="section">
+                    <button class="btn btn-accent" id="detectPageBtn">
+                        <span class="btn-icon">🌐</span>
+                        Scan Current Page
+                    </button>
+                    <small>Analyze all images on the current webpage</small>
+                </div>
+
+                <div class="section">
+                    <button class="btn btn-outline" id="detectRightClickBtn">
+                        <span class="btn-icon">🖱️</span>
+                        Enable Right-Click Detection
+                    </button>
+                    <small>Right-click any image to analyze it</small>
+                </div>
+
+                <div class="detection-results" id="detectionResults" style="display: none;">
+                    <h4>Detection Results</h4>
+                    <div id="resultsContainer"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section" id="progressSection" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">Processing...</p>
+        </div>
+
+        <div class="notification" id="notification" style="display: none;">
+            <span class="notification-text" id="notificationText"></span>
+            <button class="notification-close" id="notificationClose">×</button>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <button class="footer-btn" id="settingsBtn">⚙️ Settings</button>
+                <button class="footer-btn" id="helpBtn">❓ Help</button>
+                <button class="footer-btn" id="openAppBtn">🚀 Open Web App</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

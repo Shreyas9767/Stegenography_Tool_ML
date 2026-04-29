@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: 10 10 15;
+  --foreground: 255 255 255;
+  --card: 15 15 20;
+  --card-foreground: 255 255 255;
+  --popover: 15 15 20;
+  --popover-foreground: 255 255 255;
+  --primary: 0 255 136;
+  --primary-foreground: 10 10 15;
+  --secondary: 25 25 35;
+  --secondary-foreground: 255 255 255;
+  --muted: 25 25 35;
+  --muted-foreground: 160 170 180;
+  --accent: 0 207 255;
+  --accent-foreground: 10 10 15;
+  --destructive: 255 85 85;
+  --border: 40 40 55;
+  --input: 30 30 40;
+  --ring: 0 255 136;
+  --chart-1: 0 255 136;
+  --chart-2: 0 207 255;
+  --chart-3: 136 255 136;
+  --chart-4: 255 136 255;
+  --chart-5: 255 255 136;
+  --sidebar: 15 15 20;
+  --sidebar-foreground: 255 255 255;
+  --sidebar-primary: 0 255 136;
+  --sidebar-primary-foreground: 10 10 15;
+  --sidebar-accent: 25 25 35;
+  --sidebar-accent-foreground: 255 255 255;
+  --sidebar-border: 40 40 55;
+  --sidebar-ring: 0 255 136;
+  --cyber-green: 0 255 136;
+  --cyber-blue: 0 207 255;
+  --cyber-dark: 10 10 15;
+  --cyber-darker: 5 5 10;
+}
+
+.dark {
+  --background: 5 5 10;
+  --foreground: 255 255 255;
+  --card: 10 10 15;
+  --card-foreground: 255 255 255;
+  --popover: 10 10 15;
+  --popover-foreground: 255 255 255;
+  --primary: 0 255 136;
+  --primary-foreground: 5 5 10;
+  --secondary: 20 20 30;
+  --secondary-foreground: 255 255 255;
+  --muted: 20 20 30;
+  --muted-foreground: 140 150 160;
+  --accent: 0 207 255;
+  --accent-foreground: 5 5 10;
+  --destructive: 255 70 70;
+  --border: 35 35 50;
+  --input: 25 25 35;
+  --ring: 0 255 136;
+  --chart-1: 0 255 136;
+  --chart-2: 0 207 255;
+  --chart-3: 136 255 136;
+  --chart-4: 255 136 255;
+  --chart-5: 255 255 136;
+  --sidebar: 10 10 15;
+  --sidebar-foreground: 255 255 255;
+  --sidebar-primary: 0 255 136;
+  --sidebar-primary-foreground: 5 5 10;
+  --sidebar-accent: 20 20 30;
+  --sidebar-accent-foreground: 255 255 255;
+  --sidebar-border: 35 35 50;
+  --sidebar-ring: 0 255 136;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+
+  .cyber-glow {
+    box-shadow: 0 0 10px rgb(var(--cyber-green) / 0.3);
+  }
+
+  .cyber-glow-blue {
+    box-shadow: 0 0 10px rgb(var(--cyber-blue) / 0.3);
+  }
+
+  .cyber-border {
+    border: 1px solid rgb(var(--cyber-green) / 0.5);
+  }
+
+  .cyber-text-green {
+    color: rgb(var(--cyber-green));
+  }
+
+  .cyber-text-blue {
+    color: rgb(var(--cyber-blue));
+  }
+
+  .cyber-bg-dark {
+    background-color: rgb(var(--cyber-dark));
+  }
+
+  .cyber-bg-darker {
+    background-color: rgb(var(--cyber-darker));
+  }
+
+  /* Cyber-themed animations */
+  .cyber-pulse {
+    animation: cyber-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .cyber-float {
+    animation: cyber-float 3s ease-in-out infinite;
+  }
+
+  .cyber-glow-hover:hover {
+    box-shadow: 0 0 20px rgb(var(--cyber-green) / 0.5);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .cyber-gradient-text {
+    background: linear-gradient(45deg, rgb(var(--cyber-green)), rgb(var(--cyber-blue)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cyber-matrix-bg {
+    background-image: 
+      linear-gradient(rgba(0, 255, 136, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 136, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Glassmorphism effects */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@keyframes cyber-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes cyber-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes cyber-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgb(var(--cyber-green) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgb(var(--cyber-green) / 0.6);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--cyber-dark));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--cyber-green) / 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--cyber-green) / 0.8);
+}
